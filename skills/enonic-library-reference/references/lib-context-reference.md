@@ -190,6 +190,8 @@ Submits a named task to be executed in the background.
 
 **Returns:** `string` — Task id.
 
+> `submit` (replaced by `executeFunction`) and `submitNamed` (replaced by `submitTask`) are deprecated since XP 7.7.0. Named tasks are distributable only when the app is compiled with lib-task 7.6 or newer.
+
 ### TaskInfo
 
 | Field | Type | Description |
