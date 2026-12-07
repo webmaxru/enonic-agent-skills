@@ -314,10 +314,6 @@ Updates dynamic styles in a virtual application.
 
 Deletes dynamic styles for an application.
 
-### createSite
-
-Creates a dynamic site descriptor for an application.
-
 ### getSite
 
 Gets a dynamic site descriptor for an application.
@@ -325,9 +321,5 @@ Gets a dynamic site descriptor for an application.
 ### updateSite
 
 Updates a dynamic site descriptor.
-
-### deleteSite
-
-Deletes a dynamic site descriptor.
 
 > For full parameter details, consult the official documentation at https://developer.enonic.com/docs/xp/7.x/api/lib-schema
