@@ -15,11 +15,12 @@
 
 **Symptom:** Content type does not appear in Content Studio or throws a validation error.
 
-**Fix:** `<display-name>` is the only truly required child element. Add it as the first child:
+**Fix:** `<display-name>`, `<super-type>`, and `<form>` are all required. Add `<display-name>` as the first child:
 ```xml
 <content-type>
   <display-name>My Content Type</display-name>
-  ...
+  <super-type>base:structured</super-type>
+  <form/>
 </content-type>
 ```
 
@@ -92,6 +93,8 @@
 src/main/resources/site/content-types/[name]/[name].xml
 ```
 The directory name and file name (without `.xml`) must match exactly.
+
+Also confirm that you are creating content inside a site that has the application added. Application-specific content types can only be used within such a site.
 
 ### Mixin Not Found
 

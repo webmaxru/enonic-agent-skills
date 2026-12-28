@@ -602,7 +602,6 @@ Present a set of mutually exclusive or multi-select options, each with optional 
 ```xml
 <option-set name="blockType">
   <label>Block Type</label>
-  <help-text>Select the type of content block</help-text>
   <occurrences minimum="0" maximum="0"/>
   <help-text>Create content with optional blocks</help-text>
   <options minimum="1" maximum="1">
@@ -630,7 +629,7 @@ Present a set of mutually exclusive or multi-select options, each with optional 
 ```
 
 - `options/@maximum="1"` — single-select mode
-- Each option can be empty or contain `<items>`
+- Each option can be empty or contain `<items>`, including nested item-sets and option-sets
 - `<help-text>` can be added to the option-set itself and to individual `<option>` elements
 
 ### Multi-Select (checkbox-style)
