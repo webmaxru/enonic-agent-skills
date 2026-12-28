@@ -114,10 +114,12 @@ modify({
 | getCommit (node) | 7.7.0 |
 | lib-scheduler | 7.7.0 |
 | processHtml imageWidths | 7.7.0 |
+| task submit/submitNamed deprecated | 7.7.0 |
 | context attributes | 7.8.0 |
 | archive / restore | 7.8.0 |
 | login scope NONE | 7.8.0 |
 | processHtml imageSizes | 7.8.0 |
+| lib-schema | 7.11.0 |
 | publish sourceBranch/targetBranch not in use | 7.12.0 |
 | duplicate (content) | 7.12.0 |
 | duplicate (node) | 7.12.0 |

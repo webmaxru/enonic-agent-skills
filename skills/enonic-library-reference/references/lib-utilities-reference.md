@@ -256,70 +256,38 @@ Refreshes indices in the current repository.
 **Import:** `import schemaLib from '/lib/xp/schema';`
 **Gradle:** `include "com.enonic.xp:lib-schema:${xpVersion}"`
 
-> Dynamic schema management for content types, mixins, and x-data.
+> Dynamic schema management for content types, mixins, x-data, components, styles, and site descriptors. Available in XP 7.11.0+.
 
-### createSchema
+All functions take a single params object. `resource` is the descriptor source as a string.
 
-Creates a dynamic schema (content type, mixin, or x-data).
+- Schema `type`: `CONTENT_TYPE`, `MIXIN`, or `XDATA`
+- Component `type`: `PAGE`, `PART`, or `LAYOUT`
 
-### getSchema
+| Function | Parameters | Returns |
+|----------|------------|---------|
+| createSchema | `{ name, type, resource }` | `Schema` |
+| getSchema | `{ name, type }` | `Schema` |
+| listSchemas | `{ application, type }` | `Schema[]` |
+| updateSchema | `{ name, type, resource }` | `Schema` |
+| deleteSchema | `{ name, type }` | `boolean` |
+| createComponent | `{ key, type, resource }` | `Component` |
+| getComponent | `{ key, type }` | `Component` |
+| listComponents | `{ application, type }` | `Component[]` |
+| updateComponent | `{ key, type, resource }` | `Component` |
+| deleteComponent | `{ key, type }` | `boolean` |
+| createStyles | `{ application, resource }` | `Styles` |
+| getStyles | `{ application }` | `Styles` |
+| updateStyles | `{ application, resource }` | `Styles` |
+| deleteStyles | `{ application }` | `boolean` |
+| getSite | `{ application }` | `Site` |
+| updateSite | `{ application, resource }` | `Site` |
 
-Fetches a specific schema by name and type.
+### Return shapes
 
-### listSchemas
-
-Lists schemas of a given type for a specified application.
-
-### updateSchema
-
-Updates a dynamic schema in a virtual application.
-
-### deleteSchema
-
-Deletes a dynamic schema.
-
-### createComponent
-
-Creates a dynamic component (page, part, or layout).
-
-### getComponent
-
-Fetches a specific component by key and type.
-
-### listComponents
-
-Lists components of a given type for a specified application.
-
-### updateComponent
-
-Updates a dynamic component in a virtual application.
-
-### deleteComponent
-
-Deletes a dynamic component.
-
-### createStyles
-
-Creates dynamic styles for an application.
-
-### getStyles
-
-Gets dynamic styles for an application.
-
-### updateStyles
-
-Updates dynamic styles in a virtual application.
-
-### deleteStyles
-
-Deletes dynamic styles for an application.
-
-### getSite
-
-Gets a dynamic site descriptor for an application.
-
-### updateSite
-
-Updates a dynamic site descriptor.
-
-> For full parameter details, consult the official documentation at https://developer.enonic.com/docs/xp/7.x/api/lib-schema
+| Type | Fields |
+|------|--------|
+| Schema | `name, displayName, displayNameI18nKey, description, descriptionI18nKey, createdTime, creator, modifiedTime, modifier, resource, type, form[], icon`; content types add `config, xDataNames[]` |
+| Component | `key, displayName, displayNameI18nKey, description, descriptionI18nKey, componentPath, modifiedTime, resource, type, form[], config`; pages and layouts add `regions[]`; parts add `icon` |
+| Styles | `application, cssPath, modifiedTime, resource, elements[{ name, displayName, element }]` |
+| Site | `application, modifiedTime, resource, form[], xDataMappings[{ name, optional, allowContentTypes }]` |
+| Icon | `data, mimeType, modifiedTime` |

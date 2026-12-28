@@ -133,7 +133,7 @@ Returns the list of running tasks (aggregated on clustered environments).
 | Name | Type | Description |
 |------|------|-------------|
 | name | string | Filter by task name |
-| state | string | Filter by state |
+| state | string | Filter by state: `WAITING`, `RUNNING`, `FINISHED`, or `FAILED` |
 
 **Returns:** `TaskInfo[]`
 
@@ -162,6 +162,8 @@ Pauses execution for the specified milliseconds. Only works inside a task.
 | timeMillis | number | Milliseconds to sleep |
 
 **Returns:** void
+
+> **Deprecated (XP 7.7.0):** use `executeFunction` instead of `submit`, and `submitTask` instead of `submitNamed`.
 
 ### executeFunction
 
