@@ -172,7 +172,7 @@ const taskId = taskLib.executeFunction({
 
 Submits a named task (defined by a task descriptor XML and controller) for asynchronous execution.
 
-**Parameters:** Object with `descriptor` (string — `<appKey>:<taskName>`), `name` (optional string — override task name; defaults to the descriptor key), `config` (object — task configuration properties).
+**Parameters:** Object with `descriptor` (string — task name relative to the current application, or fully qualified `<appKey>:<taskName>`), `name` (optional string — task name shown in task info; defaults to the descriptor name), `config` (optional object — must be valid against the `form` schema in the task descriptor).
 
 **Returns:** `string` — Task ID.
 
@@ -185,6 +185,8 @@ const taskId = taskLib.submitTask({
   }
 });
 ```
+
+`submit` and `submitNamed` are deprecated since XP 7.7.0; use `executeFunction` and `submitTask` instead.
 
 ### Named Task Structure
 
@@ -218,7 +220,7 @@ exports.run = function (params, taskId) {
 
 ### progress(params)
 
-Reports progress from inside a running task.
+Reports progress from inside a running task. Throws an exception if called outside a task, such as directly in an event listener or service controller.
 
 **Parameters:** Object with `info` (string), `current` (number), `total` (number).
 
@@ -244,7 +246,7 @@ Checks if any task with the given name or id is currently running.
 
 ### sleep(timeMillis)
 
-Causes the current execution thread to sleep for the specified number of milliseconds. Useful for throttling or polling inside long-running tasks.
+Causes the current execution thread to sleep for the specified number of milliseconds. Only works inside a task. Useful for throttling or polling in long-running tasks.
 
 **Parameters:** `timeMillis` (number).
 
