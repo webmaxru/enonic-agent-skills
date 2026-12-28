@@ -30,7 +30,7 @@ Creates a new Content Project.
 | language | string | no | Default project language |
 | siteConfig | object[] | no | Applications with optional configurations |
 | permissions | object | no | Project permissions by role (`owner`, `editor`, `author`, `contributor`, `viewer`) → principal arrays |
-| readAccess | object | no | Read access settings with a `public` boolean property |
+| readAccess | object | yes | Read access settings with a `public` boolean property |
 
 **Returns:** `object` — The created Content Project.
 
