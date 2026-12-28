@@ -28,6 +28,14 @@ Enonic XP supports both TypeScript and JavaScript controllers.
   ```json
   { "compilerOptions": { "baseUrl": "./", "paths": { "/lib/xp/portal": ["node_modules/@enonic-types/lib-portal"] } } }
   ```
+- For typed `require` of a custom library, merge it into the global `XpLibraries` interface:
+  ```ts
+  declare global {
+    interface XpLibraries { '/lib/custom/mylib': typeof import('./mylib'); }
+  }
+  ```
+- To type `content.x` (XData), declare its shape on the global `XpXData` interface in the same way.
+- Library types already export related core types. Install `@enonic-types/core` only to use them directly (`import type { Content } from '@enonic-types/core';`).
 
 ### JavaScript Controllers
 
