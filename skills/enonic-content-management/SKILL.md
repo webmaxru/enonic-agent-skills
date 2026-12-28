@@ -63,7 +63,7 @@ metadata:
 1. Use `taskLib.executeFunction()` for inline task functions or `taskLib.submitTask()` for named task descriptors.
 2. Report progress using `taskLib.progress({ info, current, total })` at regular intervals during batch processing.
 3. Read `assets/task-migration.template.ts` for the reusable task controller template with progress reporting.
-4. Check for existing running instances with `taskLib.isRunning()` before starting a duplicate operation.
+4. Check for existing instances before starting a duplicate operation. `taskLib.isRunning()` accepts only a task name or ID; for `executeFunction()` tasks, match `description` in the `taskLib.list()` result instead.
 5. Use `taskLib.sleep()` for throttling between batches if the operation generates excessive load.
 6. For named tasks on XP 7.13+, the `run` function receives `taskId` as its second argument: `exports.run = function(params, taskId) { ... }`.
 

@@ -36,8 +36,7 @@ contentLib.query({
   filters: {},       // Boolean, exists, notExists, hasValue, ids
   sort: '',          // Sort expression or DSL
   aggregations: {},  // Aggregation definitions
-  contentTypes: [],  // Content type filter array
-  highlight: {}      // Highlighting config (field-level hit highlighting)
+  contentTypes: []   // Content type filter array
 });
 ```
 

@@ -8,13 +8,18 @@
 import contentLib from '/lib/xp/content';
 import contextLib from '/lib/xp/context';
 import { connect } from '/lib/xp/node';
-import { executeFunction, progress, isRunning } from '/lib/xp/task';
+import { executeFunction, progress, list } from '/lib/xp/task';
 
 const TASK_DESCRIPTION = '[PLACEHOLDER: Describe the migration task]';
 const BATCH_SIZE = 100;
 
 export function run(): string {
-  if (isRunning(TASK_DESCRIPTION)) {
+  // isRunning() matches task name or id only, so match executeFunction tasks by description.
+  const duplicate = list().some((task) =>
+    task.description === TASK_DESCRIPTION &&
+    (task.state === 'WAITING' || task.state === 'RUNNING'));
+
+  if (duplicate) {
     log.warning('Task already running: %s', TASK_DESCRIPTION);
     return '';
   }
