@@ -31,8 +31,11 @@ Controllers export named functions matching HTTP methods:
 // TypeScript style
 export function get(req: Request): Response { ... }
 export function post(req: Request): Response { ... }
-export function delete(req: Request): Response { ... }
 export function patch(req: Request): Response { ... }  // XP 7.15+
+
+// `delete` is a reserved word, so it cannot be used as a function name
+function handleDelete(req: Request): Response { ... }
+export { handleDelete as delete };
 ```
 
 ```js
