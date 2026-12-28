@@ -32,7 +32,7 @@ exports.run = function (config: TaskConfig): void {
     // Count total items to process
     const totalResult = contentLib.query({
       count: 0,
-      query: `_path LIKE '${sourcePath}/*'`
+      query: `_path LIKE '/content${sourcePath}/*'`
     });
     const total = totalResult.total;
 
@@ -52,7 +52,7 @@ exports.run = function (config: TaskConfig): void {
       const result = contentLib.query({
         start,
         count: batchSize,
-        query: `_path LIKE '${sourcePath}/*'`,
+        query: `_path LIKE '/content${sourcePath}/*'`,
         sort: '_path ASC'
       });
 
